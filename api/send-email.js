@@ -3,7 +3,7 @@ const nodemailer = require("nodemailer");
 // ✅ OPTIMIZATION: Create transporter OUTSIDE handler for connection reuse
 // This persists across warm starts in serverless
 const transporter = nodemailer.createTransport({
-  host: "smtp.zoho.com",
+  host: "smtp.zoho.in",
   port: 587,
   secure: false, // STARTTLS — faster than port 465
   auth: {
