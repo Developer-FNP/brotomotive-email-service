@@ -3,14 +3,13 @@ const nodemailer = require("nodemailer");
 // ✅ OPTIMIZATION: Create transporter OUTSIDE handler for connection reuse
 // This persists across warm starts in serverless
 const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
-  port: 465,
-  secure: true,
+  host: "smtp.zoho.com",
+  port: 587,
+  secure: false, // STARTTLS — faster than port 465
   auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
+    user: process.env.EMAIL_USER, // e.g. noreply@fnpautoparts.com
+    pass: process.env.EMAIL_PASS, // Zoho app password
   },
-  // ✅ OPTIMIZATION: No pooling for serverless (better cold start performance)
   pool: false,
   connectionTimeout: 10000,
   greetingTimeout: 10000,
